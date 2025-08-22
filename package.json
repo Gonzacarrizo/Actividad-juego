@@ -1,0 +1,50 @@
+{
+  "name": "piedra-papel-tijeras-electron",
+  "version": "1.0.0",
+  "description": "Juego de Piedra, Papel o Tijeras desarrollado con Electron JS",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder",
+    "build-win": "electron-builder --win",
+    "build-mac": "electron-builder --mac",
+    "build-linux": "electron-builder --linux"
+  },
+  "keywords": [
+    "electron",
+    "juego",
+    "piedra-papel-tijeras",
+    "desktop"
+  ],
+  "author": "Tu Nombre",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^37.3.1",
+    "electron-builder": "^24.6.4"
+  },
+  "build": {
+    "appId": "com.ejemplo.piedrapapeltijeras",
+    "productName": "Piedra Papel Tijeras",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!node_modules",
+      "!dist"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icon.icns"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "assets/icon.png"
+    }
+  }
+}

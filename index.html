@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piedra, Papel o Tijeras</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🎮 Piedra, Papel o Tijeras</h1>
+            <p>¡El primero en llegar a 5 victorias gana!</p>
+        </header>
+
+        <!-- Marcador -->
+        <div class="scoreboard">
+            <div class="score-item">
+                <h3>Jugador</h3>
+                <span id="player-score" class="score">0</span>
+            </div>
+            <div class="vs">VS</div>
+            <div class="score-item">
+                <h3>Computadora</h3>
+                <span id="computer-score" class="score">0</span>
+            </div>
+        </div>
+
+        <!-- Área de juego -->
+        <div class="game-area">
+            <!-- Selecciones -->
+            <div class="choices">
+                <div class="choice-section">
+                    <h4>Tu elección:</h4>
+                    <div id="player-choice" class="choice-display">❓</div>
+                </div>
+                <div class="choice-section">
+                    <h4>Computadora:</h4>
+                    <div id="computer-choice" class="choice-display">❓</div>
+                </div>
+            </div>
+
+            <!-- Resultado -->
+            <div id="result" class="result">
+                <p>¡Elige tu opción para comenzar!</p>
+            </div>
+
+            <!-- Botones de juego -->
+            <div class="game-buttons">
+                <button id="rock-btn" class="game-btn" data-choice="rock">
+                    <span class="emoji">🪨</span>
+                    <span>Piedra</span>
+                </button>
+                <button id="paper-btn" class="game-btn" data-choice="paper">
+                    <span class="emoji">📄</span>
+                    <span>Papel</span>
+                </button>
+                <button id="scissors-btn" class="game-btn" data-choice="scissors">
+                    <span class="emoji">✂️</span>
+                    <span>Tijeras</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Controles -->
+        <div class="controls">
+            <button id="new-game-btn" class="control-btn">Nueva Partida</button>
+            <button id="stats-btn" class="control-btn">Estadísticas</button>
+        </div>
+
+        <!-- Modal de estadísticas -->
+        <div id="stats-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>📊 Estadísticas</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-label">Partidas Jugadas:</span>
+                        <span id="games-played" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Victorias:</span>
+                        <span id="games-won" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Derrotas:</span>
+                        <span id="games-lost" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">% Victorias:</span>
+                        <span id="win-percentage" class="stat-value">0%</span>
+                    </div>
+                </div>
+                <button id="reset-stats-btn" class="control-btn">Reiniciar Estadísticas</button>
+            </div>
+        </div>
+
+        <!-- Modal de fin de juego -->
+        <div id="game-over-modal" class="modal">
+            <div class="modal-content">
+                <h2 id="game-over-title">🎉 ¡Felicitaciones!</h2>
+                <p id="game-over-message">¡Has ganado la partida!</p>
+                <button id="play-again-btn" class="control-btn">Jugar de Nuevo</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
